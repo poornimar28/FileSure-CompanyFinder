@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find and distinguish companies by registered name, previous name or CIN.">
+<meta name="theme-color" content="#142a4d"><title>CompanyFinder | Company search</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><div class="nav-wrap">
+<div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="4.5" width="11" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 8.5h4M8 12h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="4" fill="#2563eb" stroke="currentColor" stroke-width="1.6"/><path d="m19 19 2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Company<span>Finder</span><small>BUSINESS INTELLIGENCE</small></span></div>
+<div class="nav-right"><a class="nav-active" id="company-search-nav" href="#query"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/></svg> Company search</a><span class="nav-divider"></span><span class="demo-badge">Sample data</span></div>
+</div></header>
+<main class="wrap">
+<div class="breadcrumb"><span>Directory</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 4 4 4-4 4"/></svg><span aria-current="page">Company search</span></div>
+<section class="intro"><div><p class="eyebrow"><span class="small-mark"></span> COMPANY INTELLIGENCE</p><h1>Company search</h1><p class="intro-copy">Find the right business by its registered name, previous name or CIN, even with a typo.</p></div>
+<div class="dataset" aria-label="Dataset overview"><div class="dataset-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7"/></svg></div><div><strong id="count-all">600</strong><span>Companies indexed</span></div><span class="dataset-divider"></span><div><strong id="count-states">10</strong><span>States</span></div></div></section>
+<section class="search-panel" aria-label="Search and filter companies">
+<form id="search-form">
+<label class="field-label" for="query">Company name or identification number</label>
+<div class="search-field"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg><input id="query" type="search" placeholder="Enter a company name, old name or CIN" autocomplete="off" spellcheck="false" aria-describedby="query-help"><button id="clear-query" type="button" class="icon-button" hidden aria-label="Clear search">×</button><kbd id="shortcut" aria-hidden="true">/</kbd><button type="submit" class="search-button">Search</button></div>
+<div class="search-help" id="query-help"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor"><path d="M8 2v12M2 8h12M4 4l8 8m0-8L4 12"/></svg> Smart matching includes abbreviations, spelling errors and previous names.</div>
+<div class="filter-row"><div class="filter-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/><circle cx="8" cy="6" r="2" fill="white"/><circle cx="15" cy="12" r="2" fill="white"/></svg> Filters</div>
+<div class="filter"><label class="field-label" for="state">State</label><select id="state"><option value="">All states</option></select></div><div class="filter"><label class="field-label" for="status">Company status</label><select id="status"><option value="">All statuses</option></select></div><button type="button" id="reset" class="reset-button">Reset filters</button></div>
+</form>
+<div class="examples"><span>Try:</span><button type="button" data-example="Bluepak Chemicals">Bluepak Chemicals <span aria-hidden="true">↗</span></button><button type="button" data-example="Everline Foods Pvt Ltd">Everline Foods Pvt Ltd <span aria-hidden="true">↗</span></button><button type="button" data-example="U61825MH1991PTC101233">Search by CIN <span aria-hidden="true">↗</span></button></div>
+</section>
+<section class="results-section" aria-labelledby="results-heading"><div class="results-top"><div><h2 id="results-heading">All companies</h2><p id="results-count" role="status" aria-live="polite">Loading companies…</p></div><div class="sort-control"><label for="sort">Sort by</label><select id="sort"><option value="relevance">Best match</option><option value="name">Company name (A–Z)</option><option value="newest">Newest incorporated</option><option value="capital">Highest paid-up capital</option></select></div></div>
+<div id="applied-filters" class="applied-filters" hidden></div>
+<div class="table-shell" id="table-shell"><table aria-label="Company records"><thead><tr><th scope="col">Company / CIN</th><th scope="col">State</th><th scope="col">Status</th><th scope="col">Incorporated</th><th scope="col">Paid-up capital</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead><tbody id="results"></tbody></table></div>
+<div id="empty-state" hidden></div>
+<div class="pagination" id="pagination" hidden><span id="page-number"></span><div><button id="prev" type="button" aria-label="Previous page">← <span>Previous</span></button><button id="next" type="button" aria-label="Next page"><span>Next</span> →</button></div></div>
+<div class="disclaimer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6v1"/></svg><span>These are fictional records provided for the FileSure take-home project, not official MCA records.</span></div></section>
+<footer><span>CompanyFinder <span class="footer-dot">·</span> FileSure take-home project</span><span>Built for quick, reliable company discovery.</span></footer>
+</main>
+<dialog id="company-dialog" class="company-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><span class="eyebrow">COMPANY RECORD</span><button class="icon-button" id="close-dialog" type="button" aria-label="Close details">×</button></div><div id="company-detail"></div></dialog>
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"name":"filesure-company-search","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test","prepare-data":"node scripts/prepare-data.js","start":"python -m http.server 8000"}}
