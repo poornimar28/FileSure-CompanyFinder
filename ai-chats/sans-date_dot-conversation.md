@@ -260,13 +260,3 @@ All 26 tests pass, including the previous alphabet searches. The UI remains unch
 
 
 
-bro in search by cin it is showing the pre defined one cin is okay?
-
-
-
-Yes, bro. That's intentional because Search by CIN is under the “Try” suggestions. It fills in a real sample CIN from your dataset to demonstrate the feature.
-
-Users can still enter any CIN or partial CIN themselves. I'd just rename that suggestion to Try example CIN to make its purpose clearer.
-
-
-
