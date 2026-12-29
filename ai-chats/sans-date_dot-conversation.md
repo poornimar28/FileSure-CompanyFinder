@@ -270,37 +270,3 @@ Users can still enter any CIN or partial CIN themselves. I'd just rename that su
 
 
 
-Bro, I'm done with the project and I have downloaded the .html and .zip file. But now as it says that I want .md file. How should I extract it? Can you help me?
-
-
-
-Yes, bro. The .md file needs to come from the actual AI conversation, not the project ZIP. Let's export your chat in Markdown and put it in the ai-chats folder.
-
-
-
-Step 1: Install a Markdown exporter
-Open this ChatGPT Markdown Export Chrome extension and select Add to Chrome. Its documentation mentions Dot views, although I haven't verified the export on this specific chat. It's a third-party extension, so review its permissions first.
-
-Step 2: Export this conversation
-
-Return to this Dot chat.
-Click the extension icon next to Chrome's address bar.
-Choose Markdown → This conversation.
-Download the .md file (or extract it from the export ZIP).
-Check that the complete conversation includes every prompt and response, including your bug reports. Don't select entire history or any delete option.
-
-
-
-FileSure company search take-home
-Step 3: Put it in the project
-Right-click FileSure-CompanyFinder-Pro-complete-search-source.zip → Extract All. Open the extracted folder → ai-chats and paste the actual Markdown export there, e.g. filesure-dot-chat.md.
-
-Export any other conversations used to build this project too. If the Dot export is incomplete or you cannot create a share link, ask FileSure what alternative they accept. Don't recreate the transcript or publish unrelated private information.
-
-Send me a screenshot of the exporter menu if you get stuck.
-
-
-
-
-
-
